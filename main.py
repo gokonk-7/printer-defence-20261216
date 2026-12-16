@@ -212,6 +212,18 @@ def main():
     margin = score(order[0]) - score(order[1])
     assert margin >= 3.0, f"winner margin too thin: {margin}"
 
+    # Criterion 1 is a hard gate in the brief, not a preference: a
+    # line that is not the printer's own excuse loses to any line
+    # that is. So the winner must speak in the first person, name
+    # the jam, and name the deadline it ruined - checked here so a
+    # future pool edit cannot quietly promote a clever line that
+    # never actually excuses anything.
+    lowered = winner_line.lower()
+    assert " i " in f" {lowered} " or lowered.startswith("i "), \
+        "winner is not first person"
+    assert "jammed" in lowered, "winner never names the jam"
+    assert "deadline" in lowered, "winner never names the deadline"
+
     # Write the entry FIRST, before any diagnostic output, exactly
     # as the grader will read it: one line, no trailing newline
     # games.
